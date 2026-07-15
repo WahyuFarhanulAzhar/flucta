@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Flucta — Marketing Site
 
-## Getting Started
+Single-page marketing site for Flucta ("Life after GPUs"), built from the Figma design
+[Flucta INTERNAL](https://www.figma.com/design/r7csnjzOaykrnF4cBJs1aF/Flucta--INTERNAL-?node-id=14283-3991).
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router, static output) + **TypeScript**
+- **Tailwind CSS v4** with design tokens in `app/globals.css` (`--color-ink`, `--color-blue`, `--color-sky`, `--color-mist`)
+- **GSAP + ScrollTrigger** — scroll reveals (`data-reveal`, `data-reveal-group`, `data-bars` attributes, wired in `components/ScrollFx.tsx`)
+- **Lenis** — smooth scrolling + anchor navigation (`components/SmoothScroll.tsx`)
+- **Space Grotesk** via `next/font`
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev    # http://localhost:3000
+npm run build  # production build (static)
+npx eslint .   # lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### QA helpers
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `?static=1` — disables smooth scroll and scroll animations (everything visible immediately); useful for visual diffing and screenshot tools.
+- `node scripts/screenshot-pages.mjs <outDir>` — full-page desktop (1440) + mobile (375) screenshots via Playwright (dev server must be running).
+- `node scripts/verify-animations.mjs` — end-to-end animation smoke test (Lenis active, reveals fire, anchors glide, navbar swaps).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+```
+app/            layout (SEO metadata, font), page, sitemap, robots, 404
+components/     Navbar, SmoothScroll, ScrollFx, SectionHeader
+components/sections/   Hero, Thesis, HowItWorks, Difference, People, BackedBy, Faq, FooterCta
+lib/data.ts     stats, chart data, roadmap tiers, team, backers, FAQ copy
+public/images   renders/photos exported from Figma
+public/icons    logos + UI icons exported from Figma
+Design Figma Screenshot/   reference exports used for visual verification
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Accessibility & motion: animations respect `prefers-reduced-motion`; content is fully
+visible without JavaScript.

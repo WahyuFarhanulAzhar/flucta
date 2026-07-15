@@ -1,26 +1,99 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #030811;
+  --color-blue: #004fc5;
+  --color-sky: #38bdf8;
+  --color-mist: #f4f8fc;
+  --color-mist-2: #f5f8fc;
+  --color-slate-soft: #94a3b8;
+  --color-green-up: #10b981;
+
+  --font-sans: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+
+  --radius-card: 24px;
+  --radius-tile: 16px;
+  --radius-pill: 40px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgba(0, 79, 197, 0.2);
+}
+
+/* Gradient text used across the design */
+.text-gradient-blue {
+  background: linear-gradient(90deg, #004fc5, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Team load-more entrance */
+@keyframes team-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.team-enter {
+  animation: team-enter 0.6s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-enter {
+    animation: none;
+  }
+}
+
+/* QA static mode (?static=1): everything visible, no animation */
+html.static-anim [data-reveal],
+html.static-anim [data-reveal-group] > * {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Scroll-reveal base states — cleared by GSAP. No-JS / reduced-motion users see content. */
+@media (prefers-reduced-motion: no-preference) {
+  html.has-js:not(.static-anim) [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    will-change: opacity, transform;
+  }
+  html.has-js [data-reveal="fade"] {
+    transform: none;
+  }
+  html.has-js [data-reveal-group] > * {
+    opacity: 0;
+    transform: translateY(28px);
+    will-change: opacity, transform;
+  }
 }
