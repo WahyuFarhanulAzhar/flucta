@@ -74,17 +74,17 @@ export default function Navbar() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="flex size-10 flex-col items-center justify-center gap-[5px] md:hidden"
+          className="-m-2 flex flex-col items-center justify-center gap-[5.5px] p-2 md:hidden"
         >
           <span
-            className={`block h-[1.5px] w-5 rounded-full transition-all duration-300 ${
+            className={`block h-[1.5px] w-[18px] rounded-full transition-all duration-300 ${
               light ? "bg-white" : "bg-ink"
-            } ${open ? "translate-y-[3px] rotate-45" : ""}`}
+            } ${open ? "translate-y-[3.5px] rotate-45" : ""}`}
           />
           <span
-            className={`block h-[1.5px] w-5 rounded-full transition-all duration-300 ${
+            className={`block h-[1.5px] w-[18px] rounded-full transition-all duration-300 ${
               light ? "bg-white" : "bg-ink"
-            } ${open ? "-translate-y-[3px] -rotate-45" : ""}`}
+            } ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`}
           />
         </button>
       </div>

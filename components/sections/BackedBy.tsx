@@ -11,6 +11,13 @@ export default function BackedBy() {
       <SectionHeader
         eyebrow={"05.  Backed by"}
         title={["Funded by investors who back foundational technology."]}
+        titleNode={
+          <>
+            Funded by investors{" "}
+            <br className="lg:hidden" />
+            who back foundational technology.
+          </>
+        }
         className="max-w-[918px]"
       />
 
@@ -58,11 +65,13 @@ export default function BackedBy() {
               </div>
             </div>
 
-            <div className="relative w-full text-center text-[14px] font-medium leading-[1.5] text-ink/70 lg:text-[18px]">
+            <p className="relative w-full text-center text-[14px] font-medium leading-[1.5] text-ink/70 lg:text-[18px]">
               {backer.blurb.map((line, i) => (
-                <p key={i}>{line}</p>
+                <span key={i} className="lg:block">
+                  {line}{" "}
+                </span>
               ))}
-            </div>
+            </p>
           </div>
         ))}
       </div>

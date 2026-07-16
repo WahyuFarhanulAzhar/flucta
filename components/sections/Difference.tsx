@@ -49,6 +49,7 @@ export default function Difference() {
       <SectionHeader
         eyebrow={"03.  The difference"}
         title={["Same answer.", "A fraction of the reads."]}
+        forceBreaks
         className="max-w-[800px]"
       />
 

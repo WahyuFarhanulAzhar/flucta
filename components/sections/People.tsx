@@ -95,12 +95,13 @@ function TeamCard({
           </>
         )}
 
-        {member.fullBio && (
+        {/* Full Bio reveals on card hover/focus; -mt cancels the flex gap while collapsed */}
+        <div className="pointer-events-none -mt-4 max-h-0 overflow-hidden opacity-0 transition-all duration-300 ease-out group-focus-within:pointer-events-auto group-focus-within:mt-0 group-focus-within:max-h-16 group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:mt-0 group-hover:max-h-16 group-hover:opacity-100 lg:-mt-6 lg:group-focus-within:mt-0 lg:group-hover:mt-0">
           <PlaceholderLink className="flex w-full items-center justify-center gap-1 rounded-pill border border-black/10 px-4 py-3 text-[14px] font-medium text-black transition-colors duration-200 hover:border-black/30 hover:bg-mist">
             Full Bio
             <Image src="/icons/trend-up.svg" alt="" width={16} height={16} className="size-3" />
           </PlaceholderLink>
-        )}
+        </div>
       </div>
     </div>
   );

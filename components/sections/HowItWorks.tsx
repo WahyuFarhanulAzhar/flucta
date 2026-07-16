@@ -177,7 +177,7 @@ export default function HowItWorks() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(ellipse 90% 90% at 50% 50%, rgba(244,248,252,0) 42%, rgba(244,248,252,1) 100%)",
+                    "radial-gradient(ellipse 90% 90% at 50% 50%, rgba(244,248,252,0) 30%, rgba(244,248,252,1) 55%)",
                 }}
               />
             </div>

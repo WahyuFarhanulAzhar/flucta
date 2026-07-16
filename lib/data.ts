@@ -67,7 +67,6 @@ export type TeamMember = {
   name: string;
   detail: string;
   note?: string;
-  fullBio?: boolean;
   image: string;
   /** how the portrait sits inside the 240px-tall window */
   fit: "light" | "dark";
@@ -101,7 +100,6 @@ export const teamColumns: TeamMember[][] = [
     {
       badge: "Co-Founder", badgeTint: "blue",
       name: "Tathagata Srimani", detail: "Co-founder & Research Scientist · Assistant Professor, CMU",
-      fullBio: true,
       image: "/images/team-d.png", fit: "light", imageClass: "h-[219px] w-[263px] top-[22px]",
     },
     {
@@ -120,7 +118,6 @@ export const teamColumns: TeamMember[][] = [
     {
       badge: "Co-Founder", badgeTint: "blue",
       name: "Kerem Y. Çamsarı", detail: "Co-founder & CEO · Professor, UCSB",
-      fullBio: true,
       image: "/images/team-c.png", fit: "light", imageClass: "h-[305px] w-[204px] top-0",
     },
     {

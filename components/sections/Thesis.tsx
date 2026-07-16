@@ -132,6 +132,15 @@ export default function Thesis() {
       <SectionHeader
         eyebrow={"01.  The thesis"}
         title={["The bottleneck isn't compute.", "It's reading memory."]}
+        titleNode={
+          <>
+            The bottleneck isn&rsquo;t compute.{" "}
+            <br className="hidden lg:block" />
+            It&rsquo;s{" "}
+            <br className="lg:hidden" />
+            reading memory.
+          </>
+        }
         sub={[
           "GPUs are an extraordinary machine for training large AI models. Inference is a different problem. On a modern accelerator, reading one byte from HBM costs roughly 25 picojoules; computing on it costs about 0.1. As context windows march toward a million tokens, the KV cache dominates both the energy and the latency of every answer.",
         ]}
